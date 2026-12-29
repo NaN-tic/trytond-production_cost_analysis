@@ -709,6 +709,18 @@ class ProductionCostAnalysisMove(ModelSQL, ModelView):
             return self.uom.digits
         return 2
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
+
 
 class ProductionCostAnalysisMoveDeviation(ModelSQL, ModelView):
     'Production Cost Analysis Move deviation'
@@ -742,6 +754,18 @@ class ProductionCostAnalysisMoveDeviation(ModelSQL, ModelView):
             return self.uom.digits
         return 2
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
+
 
 class ProductionCostAnalysisOperation(ModelSQL, ModelView):
     'Production Cost Analysis Operation'
@@ -771,6 +795,15 @@ class ProductionCostAnalysisOperation(ModelSQL, ModelView):
         if self.uom:
             return self.uom.digits
         return 2
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        if self.kind:
+            field = type(self).kind
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class ProductionCostAnalysisOperationDeviation(ModelSQL, ModelView):
@@ -805,3 +838,15 @@ class ProductionCostAnalysisOperationDeviation(ModelSQL, ModelView):
         if self.uom:
             return self.uom.digits
         return 2
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        if self.analysis:
+            parts.append(self.analysis.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('analysis.rec_name', *clause[1:])]
