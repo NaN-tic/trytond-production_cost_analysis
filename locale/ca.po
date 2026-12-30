@@ -364,3 +364,28 @@ msgstr "Real"
 msgctxt "selection:production.cost.analysis.operation,kind:"
 msgid "Teoric"
 msgstr "Teòric"
+
+msgctxt ""
+"model:ir.rule.group,name:rule_group_production_cost_analysis_companies"
+msgid "User in companies"
+msgstr "Usuari de les empreses"
+
+msgctxt "model:production.cost.analysis,string:"
+msgid "Production Cost Analysis"
+msgstr "Anàlisi de costos de producció"
+
+msgctxt "model:production.cost.analysis.move,string:"
+msgid "Production Cost Analysis Move"
+msgstr "Moviment d'anàlisi de costos de producció"
+
+msgctxt "model:production.cost.analysis.move.deviation,string:"
+msgid "Production Cost Analysis Move Deviation"
+msgstr "Desviació del moviment en l'anàlisi de costos de producció"
+
+msgctxt "model:production.cost.analysis.operation,string:"
+msgid "Production Cost Analysis Operation"
+msgstr "Operació d'anàlisi de costos de producció"
+
+msgctxt "model:production.cost.analysis.operation.deviation,string:"
+msgid "Production Cost Analysis Operation Deviation"
+msgstr "Desviació de l'operació en l'anàlisi de costos de producció"
